@@ -13,12 +13,11 @@ license: MIT
 version: "1.0.0"
 date-released: "2026-11-25"
 keywords:
-  - recreational running
-  - marathon prediction
-  - half marathon
-  - Riegel power law
-  - training volume
   - durability
+  - half marathon
+  - marathon
+  - pacing strategy
   - path consistency
-  - GPS telemetry
-  - zero-shot transfer
+  - recreational running
+  - Riegel formula
+  - training volume
