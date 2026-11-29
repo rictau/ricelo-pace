@@ -1185,11 +1185,19 @@ pre {
 }
 
 .article-table-wrap {
+  --article-bg: var(--bg-surface);
   margin: 1.15rem 0 1.35rem 0;
   overflow-x: auto;
   max-inline-size: 100%;
+  container-type: inline-size;
   border-block-start: 1.5px solid var(--text-primary);
   border-block-end: 1.5px solid var(--text-primary);
+}
+
+@media (min-width: 54rem) {
+  .article-table-wrap {
+    --article-bg: var(--bg-canvas);
+  }
 }
 
 .article-table-wrap table {
@@ -1209,11 +1217,182 @@ pre {
   text-align: start;
   padding: 0.52rem 0.65rem;
   font-family: var(--font-sans);
-  background: transparent;
+}
+
+.article-table-wrap tbody th {
+  background: var(--article-bg);
 }
 
 .article-table-wrap tbody td {
+  background: transparent;
   font-variant-numeric: tabular-nums;
+}
+
+.article-table-wrap tbody:last-of-type tr:last-child th,
+.article-table-wrap tbody:last-of-type tr:last-child td {
+  border-block-end: 0;
+}
+
+/* Club GPS Comparison Table */
+.comparison-table thead th:not(:first-child),
+.comparison-table tbody td {
+  text-align: end;
+}
+
+.comparison-table tbody th,
+.comparison-table tbody td {
+  vertical-align: top;
+}
+
+.comparison-table tr.table-group-row th {
+  position: static;
+  white-space: normal;
+  padding: 0.8rem 0.65rem 0.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-block-end: 0;
+}
+
+.comparison-table tbody:first-of-type tr.table-group-row th {
+  padding-block-start: 0.6rem;
+}
+
+.comparison-table .table-group-meta {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.comparison-table tbody tr:not(.table-group-row) th {
+  padding-inline-start: 1.25rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.comparison-table tbody tr:not(.table-group-row) th,
+.comparison-table tbody tr:not(.table-group-row) td {
+  padding-block: 0.32rem;
+  border-block-end: 0;
+}
+
+.comparison-table tbody tr:last-child th,
+.comparison-table tbody tr:last-child td {
+  padding-block-end: 0.72rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.comparison-table tbody:last-of-type tr:last-child th,
+.comparison-table tbody:last-of-type tr:last-child td {
+  border-block-end: 0;
+}
+
+.comparison-table .table-val {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.comparison-table .table-delta {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--success);
+  margin-block-start: 0.1rem;
+}
+
+@container (width < 30rem) {
+  .comparison-table {
+    --label-2: "Riegel 1.06";
+    --label-3: "V&V (2016)";
+    --label-4: "Ricelo-Pace";
+  }
+
+  .comparison-table,
+  .comparison-table thead,
+  .comparison-table tbody,
+  .comparison-table tr,
+  .comparison-table th,
+  .comparison-table td {
+    display: block;
+  }
+
+  .comparison-table thead {
+    display: none;
+  }
+
+  .comparison-table tr.table-group-row th,
+  .comparison-table tbody:first-of-type tr.table-group-row th {
+    background: var(--bg-track);
+    padding: 0.5rem 0.65rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .comparison-table tbody tr:not(.table-group-row) {
+    padding: 0.5rem 0.65rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .comparison-table tbody:last-of-type tr:last-child {
+    border-block-end: 0;
+  }
+
+  .comparison-table tbody tr:not(.table-group-row) th {
+    position: static;
+    padding: 0 0 0.25rem 0;
+    border: 0;
+    background: transparent;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .comparison-table tbody tr:last-child th {
+    padding-block-end: 0.25rem;
+    border-block-end: 0;
+  }
+
+  .comparison-table tbody tr:last-child td {
+    padding-block-end: 0.18rem;
+    border-block-end: 0;
+  }
+
+  .comparison-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.18rem 0;
+    border: 0;
+    text-align: end;
+  }
+
+  .comparison-table tbody td::before {
+    color: var(--text-secondary);
+    font-weight: 400;
+    text-align: start;
+  }
+
+  .comparison-table tbody td:nth-child(2)::before {
+    content: var(--label-2);
+  }
+
+  .comparison-table tbody td:nth-child(3)::before {
+    content: var(--label-3);
+  }
+
+  .comparison-table tbody td:nth-child(4)::before {
+    content: var(--label-4);
+  }
+
+  .comparison-table .table-val {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .comparison-table .table-delta {
+    display: inline;
+    margin-block-start: 0;
+  }
 }
 
 .article-cta {

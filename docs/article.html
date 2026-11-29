@@ -152,8 +152,9 @@
           <li><strong>Club GPS watch logs:</strong> We then tested the US formula untouched on two years of Indonesian club races in warm, humid weather, keeping every finish (including bad race-day blow-ups). The table shows the average miss in minutes (<strong>MAE</strong>) and <strong>Penalized MSE</strong>, a score that counts too-fast predictions twice as heavily as too-slow ones, because starting too fast causes the worst late-race slowdowns. Lower is better for both:</li>
         </ul>
 
-        <div tabindex="0" role="region" aria-label="Club GPS marathon comparison" class="article-table-wrap">
-          <table>
+        <div tabindex="0" role="region" aria-labelledby="club-gps-table-caption" class="article-table-wrap">
+          <table class="comparison-table">
+            <caption id="club-gps-table-caption" class="visually-hidden">Club GPS marathon prediction error by model (lower is better)</caption>
             <thead>
               <tr>
                 <th scope="col">Club GPS Marathon Group</th>
@@ -163,23 +164,54 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">Race-tagged marathons (N = 22, all finishes)</th>
-                <td>33.9m MAE / 6405 PenMSE</td>
-                <td><strong>28.8m</strong> / 4979</td>
-                <td>28.9m / <strong>4522</strong> (-9% PenMSE)</td>
+              <tr class="table-group-row">
+                <th scope="rowgroup" colspan="4">Race-tagged marathons <span class="table-group-meta">(N = 22, all finishes)</span></th>
               </tr>
               <tr>
-                <th scope="row">All 42.2 km finishes (N = 37)</th>
-                <td>47.7m MAE / 9259 PenMSE</td>
-                <td>41.0m / 7073</td>
-                <td><strong>37.2m / 5825</strong> (-18% PenMSE)</td>
+                <th scope="row">MAE (min)</th>
+                <td>33.9</td>
+                <td><strong>28.8</strong></td>
+                <td>28.9</td>
               </tr>
               <tr>
-                <th scope="row">Well-paced marathons without blow-ups (N = 21)</th>
-                <td>22.3m MAE / 1644 PenMSE</td>
-                <td>17.8m / 1066</td>
-                <td><strong>14.8m / 553</strong> (-48% PenMSE)</td>
+                <th scope="row">Penalized MSE</th>
+                <td>6,405</td>
+                <td>4,979</td>
+                <td><span class="table-val"><strong>4,522</strong><span class="table-delta">&minus;9% vs. V&amp;V</span></span></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="table-group-row">
+                <th scope="rowgroup" colspan="4">All 42.2 km finishes <span class="table-group-meta">(N = 37)</span></th>
+              </tr>
+              <tr>
+                <th scope="row">MAE (min)</th>
+                <td>47.7</td>
+                <td>41.0</td>
+                <td><strong>37.2</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Penalized MSE</th>
+                <td>9,259</td>
+                <td>7,073</td>
+                <td><span class="table-val"><strong>5,825</strong><span class="table-delta">&minus;18% vs. V&amp;V</span></span></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="table-group-row">
+                <th scope="rowgroup" colspan="4">Well-paced marathons without blow-ups <span class="table-group-meta">(N = 21)</span></th>
+              </tr>
+              <tr>
+                <th scope="row">MAE (min)</th>
+                <td>22.3</td>
+                <td>17.8</td>
+                <td><strong>14.8</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Penalized MSE</th>
+                <td>1,644</td>
+                <td>1,066</td>
+                <td><span class="table-val"><strong>553</strong><span class="table-delta">&minus;48% vs. V&amp;V</span></span></td>
               </tr>
             </tbody>
           </table>

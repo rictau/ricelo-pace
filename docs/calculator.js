@@ -442,9 +442,10 @@
     return steps.find((s) => rangeSec / s <= 4) || 3600;
   }
 
-  function renderTrainingPaces(t1Sec, basisSel, vKmWeek, unit) {
+  function renderTrainingPaces(t1Sec, basisSel, targetSel, vKmWeek, unit) {
     if (!zonesTbody) return;
-    const fmSec = predictSeconds(t1Sec, basisSel.km, D_MAR_KM, vKmWeek).sec;
+    const showMarathonZone = targetSel.km >= 42.0;
+    const fmSec = showMarathonZone ? predictSeconds(t1Sec, basisSel.km, D_MAR_KM, vKmWeek).sec : 0;
     const fromLongRace = basisSel.km > 21.15;
     const vdot = fromLongRace
       ? calculateVdot(10000, predictSeconds(t1Sec, basisSel.km, 10.0, vKmWeek).sec)
@@ -452,9 +453,10 @@
     const hasVdot = Number.isFinite(vdot) && vdot > 10;
 
     if (zonesNote) {
-      zonesNote.textContent = fromLongRace
-        ? "Marathon pace adjusts with your weekly mileage via Ricelo-Pace. Other zones use Jack Daniels' VDOT (62-70%, 88%, 97.5%, 105%) from your mileage-adjusted 10K equivalent."
-        : "Marathon pace adjusts with your weekly mileage via Ricelo-Pace. Other zones use Jack Daniels' VDOT (62-70%, 88%, 97.5%, 105%) from your input effort.";
+      const vdotSource = fromLongRace ? 'your mileage-adjusted 10K equivalent' : 'your input effort';
+      zonesNote.textContent = showMarathonZone
+        ? `Marathon pace adjusts with your weekly mileage via Ricelo-Pace. Other zones use Jack Daniels' VDOT (62-70%, 88%, 97.5%, 105%) from ${vdotSource}.`
+        : `Zones use Jack Daniels' VDOT (62-70%, 88%, 97.5%, 105%) from ${vdotSource}.`;
     }
 
     const easyFast = hasVdot ? formatPaceFromMpm(solveVdotVelocity(vdot * 0.70), unit) : '';
@@ -463,11 +465,15 @@
 
     const zones = [
       { name: 'Easy', pace: easyRange, use: 'Easy, recovery & long runs', isMileage: false },
-      { name: 'Marathon', pace: formatPace(fmSec, D_MAR_KM, unit), use: 'Goal pace (by mileage)', isMileage: true },
+    ];
+    if (showMarathonZone) {
+      zones.push({ name: 'Marathon', pace: formatPace(fmSec, D_MAR_KM, unit), use: 'Goal pace (by mileage)', isMileage: true });
+    }
+    zones.push(
       { name: 'Threshold', pace: hasVdot ? formatPaceFromMpm(solveVdotVelocity(vdot * 0.88), unit) : 'N/A', use: 'Tempo / ~1 hr effort', isMileage: false },
       { name: 'Interval', pace: hasVdot ? formatPaceFromMpm(solveVdotVelocity(vdot * 0.975), unit) : 'N/A', use: '3-5 min hard reps', isMileage: false },
-      { name: 'Repetition', pace: hasVdot ? formatPaceFromMpm(solveVdotVelocity(vdot * 1.05), unit) : 'N/A', use: '200-400 m fast reps', isMileage: false },
-    ];
+      { name: 'Repetition', pace: hasVdot ? formatPaceFromMpm(solveVdotVelocity(vdot * 1.05), unit) : 'N/A', use: '200-400 m fast reps', isMileage: false }
+    );
 
     zonesTbody.textContent = '';
     for (const z of zones) {
@@ -708,7 +714,10 @@
       baseNote.hidden = true;
     }
 
-    const rows = STANDARD_RACES.map((r) => ({ tableLabel: r.tableLabel, km: r.km, isBalkeRow: false }));
+    const maxVisibleKm = Math.max(basisSel.km, targetSel.km) + 0.02;
+    const rows = STANDARD_RACES
+      .filter((r) => r.km <= maxVisibleKm)
+      .map((r) => ({ tableLabel: r.tableLabel, km: r.km, isBalkeRow: false }));
     if (basisSel.isBalke && !rows.some((r) => Math.abs(r.km - basisSel.km) < 0.02)) {
       rows.unshift({ tableLabel: basisSel.tableLabel, km: basisSel.km, isBalkeRow: true });
     }
@@ -751,7 +760,7 @@
       tbody.appendChild(tr);
     }
 
-    renderTrainingPaces(t1Sec, basisSel, vKmWeek, unit);
+    renderTrainingPaces(t1Sec, basisSel, targetSel, vKmWeek, unit);
     renderCurve(vKmWeek, basisSel, targetSel, t1Sec, unit);
     updateFormulaSnippets(basisSel, targetSel);
 
