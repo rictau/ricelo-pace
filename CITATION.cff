@@ -11,6 +11,7 @@ repository-code: "https://github.com/rictau/ricelo-pace"
 url: "https://rictau.github.io/ricelo-pace/"
 license: MIT
 version: "1.0.0"
+doi: "10.5281/zenodo.25260768"
 date-released: "2026-12-16"
 keywords:
   - durability

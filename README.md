@@ -5,6 +5,7 @@ A race-time prediction formula and web calculator that adjusts for weekly runnin
 - **Calculator:** https://rictau.github.io/ricelo-pace/
 - **Article:** https://rictau.github.io/ricelo-pace/article.html
 - **Paper:** Preprint coming soon
+- **Code Archive (v1.0.0):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25260768.svg)](https://doi.org/10.5281/zenodo.25260768)
 
 Standard race calculators (like Pete Riegel's 1.06 formula) assume elite-level endurance. For recreational runners averaging 30 to 65 km/week, they predict marathon times 13 to 15 minutes too fast on average. Ricelo-Pace adds weekly mileage to the formula, works in both directions (from shorter races up to the marathon, or from a marathon down to shorter races), and keeps predictions consistent across 5K, 10K, Half Marathon, and Full Marathon.
 
