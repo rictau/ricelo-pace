@@ -11,7 +11,7 @@ repository-code: "https://github.com/rictau/ricelo-pace"
 url: "https://rictau.github.io/ricelo-pace/"
 license: MIT
 version: "1.0.0"
-date-released: "2026-11-25"
+date-released: "2026-12-16"
 keywords:
   - durability
   - half marathon
